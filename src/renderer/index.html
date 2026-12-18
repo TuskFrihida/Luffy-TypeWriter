@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co">
+  <title>Luffy-TypeWriter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-phase="boot" data-mode="focus">
+  <div id="device">
+    <header id="top">
+      <div id="mascot-mini" class="mini-wrap"></div>
+      <div id="brand">
+        <h1>LUFFY</h1>
+        <p id="tagline">TYPEWRITER</p>
+      </div>
+      <nav id="winbtns" aria-label="Window">
+        <button id="btn-help" class="wbtn" title="Show the tutorial" aria-label="Show the tutorial">?</button>
+        <button id="btn-settings" class="wbtn" title="Vault &amp; voice settings" aria-label="Vault and voice settings">&#9881;</button>
+        <button id="btn-min" class="wbtn" title="Minimise" aria-label="Minimise">&ndash;</button>
+        <button id="btn-close" class="wbtn" title="Close" aria-label="Close">&#10005;</button>
+      </nav>
+    </header>
+    <div id="platen"></div>
+
+    <main id="stage">
+      <!-- idle: no plan loaded -->
+      <section id="idle">
+        <div class="sun"></div>
+        <div id="bubble" class="bubble" aria-live="polite">Let's do this!</div>
+        <div id="mascot-idle" class="idle-mascot"></div>
+        <h2>What's the plan today?</h2>
+        <p class="sub">Write your goals, I'm ready!</p>
+        <div id="editor-box">
+          <textarea id="editor" spellcheck="false" aria-label="Plan in Markdown"
+            placeholder="# Today's Plan&#10;&#10;## University&#10;- [ ] Review lecture notes&#10;- [ ] Finish assignment&#10;&#10;## Personal&#10;- [ ] Exercise"></textarea>
+          <button id="mic-editor" class="mic" type="button" data-kind="editor" title="Speak your plan" aria-label="Speak your plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></button>
+        </div>
+        <p id="plan-error" role="alert" hidden></p>
+        <div class="row">
+          <button id="btn-load" class="btn primary">LOAD PLAN</button>
+          <button id="btn-import" class="btn">IMPORT .MD</button>
+          <input id="file" type="file" accept=".md,.markdown,.txt" hidden>
+        </div>
+        <p class="hint" id="idle-hint">paste with Ctrl+V &middot; or drop a .md file anywhere</p>
+      </section>
+
+      <!-- a plan, printed on parchment -->
+      <section id="paper" hidden>
+        <div class="paper-head">
+          <h2 id="paper-title"></h2>
+          <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i id="bar-fill"></i></div>
+        </div>
+        <div id="paper-body"></div>
+        <form id="add-row" hidden autocomplete="off">
+          <input id="add-input" type="text" maxlength="300" placeholder="Quick task, press Enter" aria-label="New task">
+          <button class="mic small" type="button" data-kind="task" title="Speak a task" aria-label="Speak a task"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></button>
+          <button class="btn small primary" type="submit">ADD</button>
+          <p id="add-note" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer id="status">
+      <button id="key-add" class="key" title="Add a task" aria-label="Add a task">+</button>
+      <div id="count" aria-live="polite"><b id="count-n">0/0</b> DONE</div>
+      <button id="key-view" class="key" title="Show full list" aria-label="Show full list">&#8801;</button>
+      <button id="key-sound" class="key" title="Mute" aria-label="Mute sound">&#9834;</button>
+    </footer>
+
+    <div id="banner" hidden role="status"><span id="banner-text"></span><button id="banner-act" class="btn small" hidden></button><button id="banner-x" class="bx" aria-label="Dismiss">&#10005;</button></div>
+
+    <!-- vault setup / settings -->
+    <section id="setup" hidden>
+      <h2>Where's your Obsidian vault?</h2>
+      <p class="sub">Luffy-TypeWriter saves every plan and log as plain Markdown in a folder inside it.</p>
+      <label for="vault-path">Vault folder</label>
+      <div class="row tight"><input id="vault-path" type="text" spellcheck="false" placeholder="D:\My Files\Obsidian Vault"><button id="btn-browse" class="btn small">BROWSE</button></div>
+      <div id="detected" class="chips"></div>
+      <label for="vault-folder">Folder inside the vault</label>
+      <input id="vault-folder" type="text" spellcheck="false" placeholder="Productivity/Luffy-TypeWriter">
+      <label for="voice-lang">Voice input</label>
+      <div class="row tight">
+        <select id="voice-lang" aria-label="Spoken language">
+          <option value="auto">Auto-detect language</option><option value="en">English</option><option value="fr">Français</option>
+          <option value="ar">العربية</option><option value="es">Español</option><option value="de">Deutsch</option>
+          <option value="it">Italiano</option><option value="pt">Português</option>
+        </select>
+        <select id="voice-model" aria-label="Accuracy">
+          <option value="tiny">Fast (~45 MB)</option><option value="base">Accurate (~80 MB)</option>
+        </select>
+      </div>
+      <p id="setup-error" role="alert" hidden></p>
+      <p id="setup-where" class="hint" hidden></p>
+      <div class="row">
+        <button id="setup-save" class="btn primary">SAVE</button>
+        <button id="setup-open" class="btn" hidden>OPEN FOLDER</button>
+        <button id="setup-cancel" class="btn" hidden>CANCEL</button>
+      </div>
+    </section>
+
+    <!-- all done! -->
+    <div id="celebrate" hidden aria-hidden="true">
+      <div class="rays"></div>
+      <div id="mascot-cheer" class="cheer-mascot"></div>
+      <div id="alldone">ALL DONE!</div>
+      <canvas id="confetti"></canvas>
+    </div>
+
+    <div id="voice-bar" hidden role="status" aria-live="polite">
+      <span class="dot"></span><span id="voice-text"></span><span id="voice-meter"><i></i></span>
+    </div>
+
+    <!-- first-run tutorial -->
+    <div id="tour" hidden>
+      <div id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+        <div id="tour-art"></div>
+        <h3 id="tour-title"></h3>
+        <div id="tour-body"></div>
+        <div id="tour-dots"></div>
+        <div id="tour-actions">
+          <button id="tour-skip" class="btn small">SKIP</button>
+          <span class="grow"></span>
+          <button id="tour-back" class="btn small">BACK</button>
+          <button id="tour-next" class="btn small primary">NEXT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- popups -->
+    <div id="modal" hidden>
+      <div id="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h3 id="modal-title"></h3>
+        <p id="modal-text"></p>
+        <div id="note-wrap" hidden>
+          <textarea id="modal-note" placeholder="What did you learn? What was difficult? What are you proud of?"></textarea>
+          <button class="mic" type="button" data-kind="note" title="Speak your note" aria-label="Speak your note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></button>
+        </div>
+        <p id="modal-error" role="alert" hidden></p>
+        <div id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+  <script src="mascot.js"></script>
+  <script src="audio.js"></script>
+  <script src="fx.js"></script>
+  <script src="voice.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

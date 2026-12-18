@@ -1,0 +1,95 @@
+{
+  "name": "luffy-typewriter",
+  "productName": "Luffy-TypeWriter",
+  "version": "1.1.0",
+  "description": "Luffy-TypeWriter: an anime-inspired typewriter productivity widget that logs your plans to your Obsidian vault.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "node scripts/vendor.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:e2e": "node test/e2e.js",
+    "icon": "electron scripts/icon-main.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "pack": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "io.github.tuskfrihida.luffytypewriter",
+    "productName": "Luffy-TypeWriter",
+    "copyright": "MIT License",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "!src/voice/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": null,
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Luffy-TypeWriter uses the microphone only when you press the mic button, to turn your voice into text on your Mac. Audio is never uploaded or saved."
+      }
+    },
+    "dmg": {
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Office",
+      "icon": "build/icon.png",
+      "artifactName": "${productName}-${version}.${ext}"
+    }
+  },
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "@fontsource/bangers": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "@huggingface/transformers": "^4.3.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  },
+  "author": "TuskFrihida",
+  "homepage": "https://github.com/TuskFrihida/Luffy-TypeWriter",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TuskFrihida/Luffy-TypeWriter.git"
+  }
+}
