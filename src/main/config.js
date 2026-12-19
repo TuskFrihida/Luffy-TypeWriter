@@ -32,7 +32,7 @@ class Config {
         tutorialDone: j.tutorialDone === undefined ? !!j.vaultPath : !!j.tutorialDone,
         voice: {
           lang: j.voice && ['auto', 'en', 'fr', 'ar', 'es', 'de', 'it', 'pt'].includes(j.voice.lang) ? j.voice.lang : 'auto',
-          model: j.voice && ['tiny', 'base'].includes(j.voice.model) ? j.voice.model : 'base',
+          model: j.voice && ['tiny', 'base', 'small'].includes(j.voice.model) ? j.voice.model : 'base',
         },
         window: j.window && Number.isFinite(j.window.x) && Number.isFinite(j.window.y) ? { x: Math.round(j.window.x), y: Math.round(j.window.y) } : null,
       };

@@ -1,7 +1,7 @@
 {
   "name": "luffy-typewriter",
   "productName": "Luffy-TypeWriter",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Luffy-TypeWriter: an anime-inspired typewriter productivity widget that logs your plans to your Obsidian vault.",
   "main": "src/main/main.js",
   "scripts": {

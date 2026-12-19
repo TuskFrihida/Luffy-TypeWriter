@@ -87,11 +87,5 @@ const Voice = (() => {
   const transcribe = (audio, { model = 'base', lang = 'auto' } = {}, onProgress) =>
     call({ type: 'transcribe', audio, model, lang }, onProgress, [audio.buffer]);
 
-  /** Turn a spoken transcript into plan lines: one "- [ ] task" per sentence. */
-  function toTasks(text) {
-    const parts = text.replace(/\s+/g, ' ').trim().split(/(?<=[.!?؟。])\s+|\s*;\s*|\n+/).map((x) => x.replace(/[.!?؟。]+$/, '').trim()).filter(Boolean);
-    return parts.map((p) => `- [ ] ${p.charAt(0).toUpperCase()}${p.slice(1)}`);
-  }
-
-  return { MAX_MS, prepare, start, stop, cancel, transcribe, toTasks, get recording() { return !!recorder; } };
+  return { MAX_MS, prepare, start, stop, cancel, transcribe, get recording() { return !!recorder; } };
 })();

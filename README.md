@@ -2,7 +2,7 @@
 
 A small, always-on-top desktop widget that turns your plan into a checklist, one task at a time, and
 saves everything as **plain Markdown in your [Obsidian](https://obsidian.md) vault**. It has an
-anime-adventure look (an original straw-hat mascot, manga action lines, parchment paper), original
+anime-style look (an original straw-hat heroine drawn in layered anime art, a twilight indigo / rose / gold palette, manga action lines, parchment paper), original
 synthesized sound effects, a first-run tutorial, and **voice input** that runs locally on your machine.
 
 Works on **Windows, macOS (Intel and Apple Silicon) and Linux**.
@@ -18,7 +18,10 @@ Works on **Windows, macOS (Intel and Apple Silicon) and Linux**.
 - Finish a plan, add a session note (typed or spoken); abort with **Ctrl+C** (log it or discard).
 - Skippable tutorial on first run (replay with the **?** button).
 - Voice-to-text with Whisper running offline in the app (English, French, Arabic, Spanish, German, Italian, Portuguese, or auto-detect).
-  Audio is never uploaded or stored. A small model (45 or 80 MB) downloads once on first use.
+  Audio is never uploaded or stored. A model (Fast 45 MB, Accurate 80 MB, Best 250 MB) downloads once on first use.
+- **Smart arrangement**: when you dictate a plan, the app cleans filler words ("um, so I need to..."), splits run-on speech into
+  separate tasks, puts urgent items first and "at the end" items last, orders timed tasks by clock time, groups them under
+  sections (University, Work, Health, Home & Errands, Personal), picks a title ("Tomorrow's Plan"), and drops duplicates (English and French cues).
 - Honest failure handling: if the vault is unreachable it tells you, keeps your change in memory and retries on demand.
 
 ## Install (for users)
@@ -52,7 +55,7 @@ npm run dist:mac     # on a Mac    -> dist/*.dmg (x64 + arm64)
 npm run dist:linux   # on Linux    -> dist/*.AppImage
 ```
 macOS installers can only be built **on a Mac**. This repo ships a GitHub Actions workflow that does it for you:
-push a tag such as `v1.1.0` (`git tag v1.1.0 && git push origin v1.1.0`) and installers for all systems appear on the Releases page.
+push a tag such as `v1.2.0` (`git tag v1.2.0 && git push origin v1.2.0`) and installers for all systems appear on the Releases page.
 
 ## Tests
 ```bash

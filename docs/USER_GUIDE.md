@@ -87,15 +87,40 @@ Look for the round **microphone** button: beside the plan box, beside the quick-
 2. Speak. A bar shows `Recording 0:07` and a level meter. Up to 2 minutes.
 3. Click the mic again (or press `Esc` to cancel).
 4. After a moment the text appears:
-   - **Plan box**: each sentence becomes a task (`- [ ] ...`), and a title is added if you didn't have one. Edit freely, then **LOAD PLAN**.
+   - **Plan box**: your speech is *arranged* into a tidy plan (see "Smart arrangement" below). Edit freely, then **LOAD PLAN**.
    - **Quick task**: one line of text.
    - **Finishing note**: appended to your note.
 
 Good to know:
-- **First use downloads a speech model once** (about 45 MB for *Fast*, 80 MB for *Accurate*, which is the default). After that it works **offline**.
+- **First use downloads a speech model once** (about 45 MB for *Fast*, 80 MB for *Accurate*, which is the default, and 250 MB for *Best*). After that it works **offline**.
 - Your voice is processed **on your computer**. Audio is not uploaded and not saved; only the text you see is kept.
 - Pick your **language** in ⚙ (or leave *Auto-detect*). Use *Fast* on older computers.
-- Tip: speak in short, clear sentences: "Review the lecture notes. Finish the network assignment. Go for a run."
+- Tip: speak naturally, or in short, clear sentences: "Review the lecture notes. Finish the network assignment. Go for a run."
+
+**Smart arrangement.** You don't have to dictate perfectly. For the plan box the app:
+- removes filler and lead-ins ("um, so today I need to...", "n'oublie pas de...");
+- splits run-on speech into separate tasks ("call mom then book the dentist, and buy milk");
+- puts *urgent / first / ASAP* tasks on top and *last / at the end* tasks at the bottom;
+- sorts tasks that have a time ("gym at 6 pm", "meeting at 9") by the clock;
+- groups tasks under sections when it clearly helps (University, Work, Health, Home & Errands, Personal), or when you say *"section Work"* out loud;
+- picks a title if you say one ("Tomorrow's plan", "Plan for Friday"), and ignores duplicates;
+- merges into what is already in the box instead of replacing it.
+
+Example: *"Um, so tomorrow I need to finish the report, call the dentist at 4 pm, and urgent: send the invoice. Also buy groceries at the end."* becomes:
+```markdown
+# Tomorrow's Plan
+
+## Work
+- [ ] Send the invoice
+- [ ] Finish the report
+
+## Health
+- [ ] Call the dentist at 4 pm
+
+## Home & Errands
+- [ ] Buy groceries
+```
+It is a set of rules (no AI model, no internet), so it is predictable. If a guess is wrong, just edit the text before pressing **LOAD PLAN**.
 
 ## 5. Obsidian in 5 minutes
 

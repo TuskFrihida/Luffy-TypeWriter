@@ -7,7 +7,7 @@ env.useBrowserCache = true; // the model is cached in the app's profile after th
 env.backends.onnx.wasm.wasmPaths = new URL('./', self.location.href).href;
 env.backends.onnx.wasm.numThreads = Math.max(1, Math.min(4, (self.navigator.hardwareConcurrency || 2) - 1));
 
-const MODELS = { tiny: 'onnx-community/whisper-tiny', base: 'onnx-community/whisper-base' };
+const MODELS = { tiny: 'onnx-community/whisper-tiny', base: 'onnx-community/whisper-base', small: 'onnx-community/whisper-small' };
 let asr = null;
 let loaded = '';
 

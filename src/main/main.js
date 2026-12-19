@@ -281,7 +281,7 @@ handle('config:sound', ({ on }) => { config.set({ sound: !!on }); return { ok: t
 handle('config:tutorial', ({ done }) => { config.set({ tutorialDone: !!done }); return { ok: true }; });
 
 const VOICE_LANGS = ['auto', 'en', 'fr', 'ar', 'es', 'de', 'it', 'pt'];
-const VOICE_MODELS = ['tiny', 'base'];
+const VOICE_MODELS = ['tiny', 'base', 'small'];
 handle('config:voice', ({ lang, model }) => {
   const cur = config.get('voice');
   const next = { lang: VOICE_LANGS.includes(lang) ? lang : cur.lang, model: VOICE_MODELS.includes(model) ? model : cur.model };

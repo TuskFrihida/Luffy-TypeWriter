@@ -650,11 +650,12 @@
   function insertSpoken(text) {
     const el = V.el;
     if (V.kind === 'editor') {
-      const tasks = Voice.toTasks(text).join('\n');
-      let cur = el.value.replace(/\s+$/, '');
-      if (!/^#\s+\S/m.test(cur)) cur = `# Today's Plan${cur ? '\n\n' + cur : ''}`;
-      el.value = `${cur}\n${tasks}\n`;
+      // arrange the ramble into clean tasks (filler removed, split, ordered, grouped) and merge into what's there
+      const arranged = SmartPlan.arrange(text, { lang: S.voice.lang });
+      if (!arranged.tasks.length) { banner("I heard you, but couldn't find any tasks in that. Try short sentences like \"Review the notes. Go for a run.\"", 'info'); return; }
+      el.value = SmartPlan.merge(el.value, arranged);
       D.planError.hidden = true;
+      banner(`Added ${arranged.tasks.length} task${arranged.tasks.length === 1 ? '' : 's'}${arranged.sections.length > 1 ? ` in ${arranged.sections.length} sections` : ''}. Check it over, then press LOAD PLAN.`, 'info', null, 6000);
     } else if (V.kind === 'task') {
       el.value = (el.value ? el.value + ' ' : '') + text.replace(/[.!?]+$/, '');
     } else {
