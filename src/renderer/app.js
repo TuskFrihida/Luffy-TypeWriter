@@ -40,7 +40,7 @@
   };
 
   /* ================================================================ mascots */
-  const mini = $('#mascot-mini'); mini.innerHTML = mascotSVG('idle');
+  const mini = $('#mascot-mini'); mini.innerHTML = mascotSVG('idle', 'bust');
   $('#mascot-idle').innerHTML = mascotSVG('idle');
   $('#mascot-cheer').innerHTML = mascotSVG('cheer');
   const miniSvg = () => $('.mascot', mini);
@@ -679,7 +679,7 @@
   function startTour() { tourI = 0; D.tour.hidden = false; renderTour(); }
   function renderTour() {
     const steps = TOUR(); const st = steps[tourI];
-    $('#tour-art').innerHTML = mascotSVG(st.mood);
+    $('#tour-art').innerHTML = mascotSVG(st.mood, 'bust');
     $('#tour-title').textContent = st.title;
     $('#tour-body').innerHTML = st.body;
     $('#tour-dots').innerHTML = steps.map((_, i) => `<i class="${i === tourI ? 'on' : ''}"></i>`).join('');

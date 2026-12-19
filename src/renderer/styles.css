@@ -277,86 +277,95 @@ input, textarea { user-select: text; cursor: text; }
 /* ---------- file drop highlight ---------- */
 body.dragging #device::before { content: 'DROP YOUR PLAN!'; position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(255,200,87,.88); border: 4px dashed var(--line); font: 400 40px var(--display); letter-spacing: 2px; color: var(--line); }
 
-/* ---------- mascot ---------- */
-.mascot { display: block; }
+/* ---------- mascot: bold ink lines, flat cel shading ---------- */
+.mascot { display: block; --mline: #1D1226; --skin: #FFD3AE; --skin-dk: #E79F78; }
 .mascot * { stroke-linejoin: round; stroke-linecap: round; }
 .defs-svg { position: absolute; width: 0; height: 0; overflow: hidden; }
-.mascot { --mline: #2A1840; }
-.mascot .skin, .mascot .neck { fill: url(#g-skin); stroke: var(--mline); stroke-width: 2.8; }
-.mascot .neck-shade { fill: #E9A98C; opacity: .55; }
-.mascot .cel { fill: #EBA98A; opacity: .42; stroke: none; }
-.mascot .brow-shadow { opacity: .5; }
-.mascot .blush-fill { fill: url(#g-blush); }
-.mascot .blush-lines { fill: none; stroke: #FF6F8F; stroke-width: 1.4; opacity: .8; }
-.mascot .hair, .mascot .hair-back { fill: url(#g-hair); stroke: var(--mline); stroke-width: 2.8; }
-.mascot .hair-back { fill: #1B2866; }
-.mascot .hair-shine { fill: #A9C0FF; opacity: .35; stroke: none; }
-.mascot .hair-hl { fill: none; stroke: #BBD0FF; stroke-width: 2.6; opacity: .75; }
-.mascot .jacket { fill: url(#g-jacket); stroke: var(--mline); stroke-width: 2.8; }
-.mascot .rim { fill: none; stroke: #fff; stroke-width: 2.4; opacity: .85; }
-.mascot .fold { fill: none; stroke: #C9B79B; stroke-width: 2.2; }
-.mascot .collar { fill: url(#g-band); stroke: var(--mline); stroke-width: 2.8; }
-.mascot .scarf { fill: url(#g-scarf); stroke: var(--mline); stroke-width: 2.6; }
-.mascot .knot { fill: #FF6F8B; stroke: var(--mline); stroke-width: 2.4; }
-.mascot .straw { fill: url(#g-straw); stroke: var(--mline); stroke-width: 2.8; }
-.mascot .straw-shade { fill: #D79A2B; opacity: .28; stroke: none; }
-.mascot .weave { fill: none; stroke: #CF952A; stroke-width: 1.5; opacity: .85; }
-.mascot .band { fill: url(#g-band); stroke: var(--mline); stroke-width: 2.6; }
-.mascot .stitch { fill: none; stroke: #fff; stroke-width: 1.3; stroke-dasharray: 3.5 4.5; opacity: .75; }
-.mascot .star { fill: #FFD84A; stroke: #7A4A00; stroke-width: 1.4; }
-.mascot .tail { fill: #14A899; stroke: var(--mline); stroke-width: 2.4; transform-box: fill-box; transform-origin: 0 0; animation: flutter 2.6s ease-in-out infinite; }
-.mascot .tail.t2 { fill: #0F8479; animation-delay: -.5s; }
-@keyframes flutter { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg) skewX(-5deg); } }
-.mascot .eye-white { fill: #fff; stroke: none; }
+.mascot .skin, .mascot .hand { fill: var(--skin); stroke: var(--mline); stroke-width: 3; }
+.mascot .skin-shade { fill: var(--skin-dk); opacity: .75; }
+.mascot .ear-line, .mascot .knuckle, .mascot .fold, .mascot .nose, .mascot .mane-line { fill: none; stroke: var(--mline); stroke-width: 2; }
+.mascot .ground { fill: #0B0718; opacity: .28; }
+.mascot[data-frame="bust"] .ground { display: none; }
+.mascot[data-frame="bust"] { overflow: visible; clip-path: inset(-20px -30px 0 -30px); } /* cut at the waist, let hair and hands poke out */
+/* hair */
+.mascot .mane { fill: url(#g-mane); stroke: var(--mline); stroke-width: 4; }
+.mascot .hair { fill: url(#g-fringe); stroke: var(--mline); stroke-width: 3.6; }
+.mascot .hair-hl { fill: none; stroke: #FFB25A; stroke-width: 2.8; opacity: .85; }
+/* face */
+.mascot .brow { fill: #4A141B; stroke: #4A141B; stroke-width: 1.6; }
+.mascot .nick { fill: none; stroke: var(--skin); stroke-width: 3; }
+.mascot .eye-white, .mascot .teeth, .mascot .hl { fill: #fff; }
 .mascot .iris { fill: url(#g-iris); }
-.mascot .iris-shade { fill: #2A1245; opacity: .55; }
-.mascot .pupil { fill: #1B0C2E; }
-.mascot .hl { fill: #fff; }
-.mascot .iris-ring { fill: none; stroke: #FFF3C4; stroke-width: 1.6; opacity: .75; }
-.mascot .lash { fill: none; stroke: #1B0C2E; stroke-width: 4.4; }
-.mascot .lash.flick { stroke-width: 3; }
-.mascot .lower-lash { fill: none; stroke: #B27A74; stroke-width: 1.2; opacity: .8; }
-.mascot .happy { fill: none; stroke: #1B0C2E; stroke-width: 4.2; }
-.mascot .happy.flick { stroke-width: 3; }
-.mascot .brow { fill: none; stroke: #1A2760; stroke-width: 2.8; }
-.mascot .nose { fill: none; stroke: #D68C6B; stroke-width: 1.8; }
-.mascot .mouth-smile { fill: none; stroke: #8A2F4A; stroke-width: 2.8; }
-.mascot .mo { fill: #A8324E; stroke: #3A1530; stroke-width: 2.2; }
-.mascot .teeth { fill: #fff; stroke: none; }
-.mascot .tongue { fill: #FF8FA6; }
-.mascot .sweat { fill: #A8E6FF; stroke: #3A8DB5; stroke-width: 1.6; display: none; }
+.mascot .pupil { fill: #071C26; }
+.mascot .lid-shade { fill: #3B2A55; opacity: .28; }
+.mascot .lash { fill: none; stroke: var(--mline); stroke-width: 4.6; }
+.mascot .underlash { fill: none; stroke: var(--mline); stroke-width: 2; }
+.mascot .happy { fill: none; stroke: var(--mline); stroke-width: 5; }
+.mascot .cheek { fill: none; stroke: #E8674F; stroke-width: 2.2; }
+.mascot .mouth-smile, .mascot .corner { fill: none; stroke: var(--mline); stroke-width: 3; }
+.mascot .mo { fill: #8E1F38; stroke: var(--mline); stroke-width: 3; }
+.mascot .tongue { fill: #FF8C93; }
+.mascot .plaster { fill: #FFF0D2; stroke: var(--mline); stroke-width: 2; }
+.mascot .plaster-pad { fill: #E9BE86; stroke: var(--mline); stroke-width: 1.2; }
+.mascot .sweat { fill: #A8E6FF; stroke: var(--mline); stroke-width: 2; display: none; }
+/* goggles */
+.mascot .strap { fill: none; stroke: var(--mline); stroke-width: 13; stroke-linecap: butt; }
+.mascot .strap-in { fill: none; stroke: #7A4B2C; stroke-width: 7; stroke-linecap: butt; }
+.mascot .g-frame { fill: url(#g-brass); stroke: var(--mline); stroke-width: 3.4; }
+.mascot .g-lens { fill: url(#g-lens); stroke: var(--mline); stroke-width: 2.4; }
+.mascot .g-glint { fill: none; stroke: #fff; stroke-width: 2.6; opacity: .9; }
+.mascot .g-bridge { fill: none; stroke: var(--mline); stroke-width: 6; }
+/* outfit */
+.mascot .shirt { fill: #FFF8EA; stroke: var(--mline); stroke-width: 3; }
+.mascot .stripe { fill: none; stroke: #33407F; stroke-width: 4.6; }
+.mascot .vest { fill: #18A096; stroke: var(--mline); stroke-width: 3; }
+.mascot .vest-shade { fill: #0C6C70; opacity: .8; }
+.mascot .vest-trim { fill: none; stroke: #FFC857; stroke-width: 2.6; }
+.mascot .btn { fill: url(#g-brass); stroke: var(--mline); stroke-width: 1.6; }
+.mascot .belt, .mascot .wrist { fill: #7A4B2C; stroke: var(--mline); stroke-width: 2.4; }
+.mascot .wrist-line { fill: none; stroke: #FFC857; stroke-width: 2; }
+.mascot .scarf { fill: #F2604F; stroke: var(--mline); stroke-width: 3; }
+.mascot .tail { fill: #D9433F; stroke: var(--mline); stroke-width: 3; transform-box: fill-box; transform-origin: 0 50%; animation: flutter 2.2s ease-in-out infinite; }
+.mascot .shorts { fill: #5A4A93; stroke: var(--mline); stroke-width: 3; }
+.mascot .shorts-shade { fill: #3C2F6C; opacity: .8; }
+.mascot .hem { fill: none; stroke: #FFC857; stroke-width: 2.4; }
+.mascot .boot { fill: #8A5230; stroke: var(--mline); stroke-width: 3; }
+.mascot .boot-top { fill: #C98A4B; stroke: var(--mline); stroke-width: 2.6; }
+.mascot .sole { fill: none; stroke: #3A2016; stroke-width: 3; }
+/* arms: ink stroke, skin stroke, shade stroke */
+.mascot .ol, .mascot .arm, .mascot .arm-shade { fill: none; stroke: var(--mline); stroke-width: 18.5; }
+.mascot .arm { stroke: var(--skin); stroke-width: 12.5; }
+.mascot .arm-shade { stroke: var(--skin-dk); stroke-width: 3.4; opacity: .75; }
+
+/* moods: pose */
+.mascot .arm-up-l, .mascot .arm-hip-r, .mascot .m-hand, .mascot .sparkles { display: none; }
+.mascot[data-mood="cheer"] :is(.arm-up-l, .sparkles), .mascot:is([data-mood="wow"], [data-mood="oops"]) .arm-hip-r, .mascot[data-mood="wave"] .m-hand { display: block; }
+.mascot[data-mood="cheer"] .arm-hip-l, .mascot:is([data-mood="wow"], [data-mood="oops"], [data-mood="wave"]) .arm-up-r { display: none; }
+/* moods: face */
+.mascot :is(.eyes-happy, .mouth-open, .mouth-o, .mouth-smile) { display: none; }
+.mascot:is([data-mood="cheer"], [data-mood="wave"]) :is(.eyes-happy, .mouth-open) { display: block; }
+.mascot:is([data-mood="cheer"], [data-mood="wave"]) :is(.eyes-open, .mouth-grin) { display: none; }
+.mascot[data-mood="wow"] .mouth-o, .mascot[data-mood="oops"] .mouth-smile { display: block; }
+.mascot:is([data-mood="wow"], [data-mood="oops"]) .mouth-grin { display: none; }
+.mascot[data-mood="wow"] .brows { transform: translateY(-5px); }
 .mascot[data-mood="oops"] .sweat { display: block; animation: drip 1.4s ease-in infinite; }
 @keyframes drip { from { transform: translateY(-2px); opacity: 1; } to { transform: translateY(8px); opacity: .2; } }
-.mascot .ol { fill: none; stroke: var(--mline); stroke-width: 24; }
-.mascot .sleeve { fill: none; stroke: #F4E8D3; stroke-width: 17; }
-.mascot .hand { fill: url(#g-skin); stroke: var(--mline); stroke-width: 2.8; }
-.mascot .cuff { fill: none; stroke: #13968B; stroke-width: 5; }
-
-/* moods */
-.mascot .eyes-happy, .mascot .mouth-open, .mascot .mouth-o, .mascot .m-arms { display: none; }
-.mascot[data-mood="cheer"] .eyes-open, .mascot[data-mood="cheer"] .mouth-smile { display: none; }
-.mascot[data-mood="cheer"] .eyes-happy, .mascot[data-mood="cheer"] .mouth-open, .mascot[data-mood="cheer"] .m-arms { display: block; }
-.mascot[data-mood="cheer"] .brow { transform: translateY(-5px); }
-.mascot[data-mood="wow"] .mouth-smile { display: none; }
-.mascot[data-mood="wow"] .mouth-o { display: block; }
-.mascot[data-mood="wow"] .brow { transform: translateY(-7px); }
-.mascot[data-mood="oops"] .mouth-smile { d: path('M89 149 Q100 142 111 149'); }
-.mascot[data-mood="oops"] .brow { transform: translateY(2px); }
-.mascot[data-mood="wow"] .eyes-open { transform: scale(1.05); transform-origin: 100px 120px; }
+@keyframes flutter { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(6deg) skewX(-6deg); } }
 
 /* life: breathe, bob, sway, blink, look around */
-.m-body { transform-origin: 100px 232px; animation: breathe 3.6s ease-in-out infinite; }
-.m-head { transform-origin: 100px 170px; animation: bob 3.6s ease-in-out infinite; }
+.m-body { transform-origin: 100px 226px; animation: breathe 3.6s ease-in-out infinite; }
+.m-head { transform-origin: 100px 114px; animation: bob 3.6s ease-in-out infinite; }
 .m-hat { transform-origin: 100px 62px; animation: sway 5.5s ease-in-out infinite; }
 .eyes-open { animation: look 11s ease-in-out infinite; }
 .eyes-open .eye { transform-box: fill-box; transform-origin: 50% 40%; animation: blink 4.6s infinite; }
-.m-arm { transform-box: view-box; animation: cheerArms .5s ease-in-out infinite alternate; }
-.m-arm.l { transform-origin: 54px 202px; } .m-arm.r { transform-origin: 146px 202px; animation-delay: -.25s; }
+.m-arm { transform-box: view-box; }
+.mascot[data-mood="cheer"] .m-arm { animation: cheerArms .5s ease-in-out infinite alternate; }
+.m-arm.l { transform-origin: 72px 128px; } .mascot .m-arm.r { transform-origin: 128px 128px; animation-delay: -.25s; }
 @keyframes breathe { 50% { transform: scale(1.015, 1.03); } }
 @keyframes bob { 50% { transform: translateY(-2px) rotate(.8deg); } }
 @keyframes sway { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(-1.8deg) translateY(-1px); } 70% { transform: rotate(1.4deg); } }
 @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
-@keyframes look { 0%, 28%, 100% { transform: none; } 34%, 52% { transform: translateX(-3.5px); } 58%, 78% { transform: translateX(3.5px); } 84% { transform: none; } }
+@keyframes look { 0%, 28%, 100% { transform: none; } 34%, 52% { transform: translateX(-2px); } 58%, 78% { transform: translateX(2px); } 84% { transform: none; } }
 @keyframes cheerArms { to { transform: rotate(7deg) translateY(-3px); } }
 .mascot.hop { animation: hop .55s cubic-bezier(.3,1.4,.5,1); transform-origin: 50% 100%; }
 @keyframes hop { 0% { transform: scale(1.14, .86); } 35% { transform: translateY(-9px) scale(.92, 1.1); } 65% { transform: scale(1.06, .94); } 100% { transform: none; } }
@@ -396,19 +405,13 @@ body[data-mode="focus"] #paper::after { content: ''; position: absolute; left: 0
 .paper-head h2 { text-shadow: 1.5px 1.5px 0 rgba(232,69,111,.35); }
 
 /* mascot extras */
-.mascot .sparkles { display: none; }
-.mascot[data-mood="cheer"] .sparkles { display: block; }
 .mascot .spark { fill: var(--gold); stroke: #7A4A00; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: twinkle .7s ease-in-out infinite alternate; }
 .mascot .spark.s2 { animation-delay: -.25s; } .mascot .spark.s3 { animation-delay: -.45s; }
 @keyframes twinkle { from { transform: scale(.6) rotate(0); opacity: .7; } to { transform: scale(1.25) rotate(25deg); opacity: 1; } }
 #idle h2 { -webkit-text-stroke: 1.5px var(--line); paint-order: stroke fill; }
 
 /* ---------- waving mood ---------- */
-.mascot .m-wave { display: none; }
-.mascot[data-mood="wave"] .m-wave { display: block; }
-.mascot[data-mood="wave"] .eyes-open, .mascot[data-mood="wave"] .mouth-smile { display: none; }
-.mascot[data-mood="wave"] .eyes-happy, .mascot[data-mood="wave"] .mouth-open { display: block; }
-.m-hand { transform-box: view-box; transform-origin: 150px 202px; animation: wave .55s ease-in-out infinite alternate; }
+.m-hand { transform-box: view-box; transform-origin: 128px 128px; animation: wave .55s ease-in-out infinite alternate; }
 @keyframes wave { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 
 /* ---------- microphone ---------- */
@@ -447,7 +450,8 @@ select:focus { box-shadow: 0 0 0 3px var(--straw); }
 #tour-card.step { animation: pop .3s cubic-bezier(.3,1.6,.5,1) both; }
 #tour-art { height: 128px; margin: 0 -18px 6px; display: grid; place-items: center; border-bottom: 3px solid var(--line);
   background: repeating-conic-gradient(from 0deg at 50% 78%, rgba(255,255,255,.22) 0 7deg, transparent 7deg 18deg), linear-gradient(180deg, #FF9F8A 0%, #F2557A 52%, #5B3A9E 100%); }
-#tour-art .mascot { height: 138px; width: 138px; margin-top: 16px; overflow: visible; }
+#tour-art { overflow: hidden; }
+#tour-art .mascot { height: 124px; width: 134px; margin-top: 6px; }
 #tour-title { margin: 6px 0 6px; font: 400 29px/1 var(--display); letter-spacing: 1px; color: var(--red); text-align: center; }
 #tour-body { font: 700 14px/1.4 var(--text); min-height: 150px; }
 #tour-body p { margin: 0 0 8px; }

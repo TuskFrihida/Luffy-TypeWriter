@@ -2,7 +2,7 @@
 
 A small, always-on-top desktop widget that turns your plan into a checklist, one task at a time, and
 saves everything as **plain Markdown in your [Obsidian](https://obsidian.md) vault**. It has an
-anime-style look (an original straw-hat heroine drawn in layered anime art, a twilight indigo / rose / gold palette, manga action lines, parchment paper), original
+anime-style look (an original goggles-and-scarf boy captain, Ember, drawn in bold anime ink lines, a twilight indigo / rose / gold palette, manga action lines, parchment paper), original
 synthesized sound effects, a first-run tutorial, and **voice input** that runs locally on your machine.
 
 Works on **Windows, macOS (Intel and Apple Silicon) and Linux**.
@@ -55,7 +55,7 @@ npm run dist:mac     # on a Mac    -> dist/*.dmg (x64 + arm64)
 npm run dist:linux   # on Linux    -> dist/*.AppImage
 ```
 macOS installers can only be built **on a Mac**. This repo ships a GitHub Actions workflow that does it for you:
-push a tag such as `v1.2.0` (`git tag v1.2.0 && git push origin v1.2.0`) and installers for all systems appear on the Releases page.
+push a tag such as `v1.3.0` (`git tag v1.3.0 && git push origin v1.3.0`) and installers for all systems appear on the Releases page.
 
 ## Tests
 ```bash
@@ -83,7 +83,7 @@ Settings (vault location, window position, sound, voice options, active plan) li
 
 ## Customising the mascot
 The character is drawn as layered SVG in a single function, `mascotSVG()` in `src/renderer/mascot.js`, and the
-app icon is generated from it (`npm run icon`). It is an original character. To use your own artwork, replace that
+app icon is generated from it (`npm run icon`). He is an original character called Ember. To use your own artwork, replace that
 function (keep the `data-mood` values `idle | cheer | wow | oops | wave`) and run `npm run icon`.
 
 ## License
