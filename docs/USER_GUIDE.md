@@ -79,6 +79,13 @@ Write or speak a note and press **SAVE + NEW PLAN** (or **SKIP**). The plan stay
 
 **Restarting is safe.** Close the app mid-plan and it reopens exactly where you were.
 
+### Use your own mascot
+1. Finish or put away the current plan, then click **⚙**.
+2. Under **Mascot**, click **USE MY PICTURE** and choose a PNG or JPG. A PNG with a transparent background looks best. The header shows the top of the picture, so a figure with its head near the top works well.
+3. Click **CANCEL** to close settings. The picture is already saved.
+
+The app keeps its own copy in its settings folder, so you can move or delete the original. The picture is never uploaded or put in your vault. **BUILT-IN** brings the original character back. The app icon doesn't change.
+
 ## 4. Voice input
 
 Look for the round **microphone** button: beside the plan box, beside the quick-task field, and in the finishing-note box.

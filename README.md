@@ -16,6 +16,7 @@ Works on **Windows, macOS (Intel and Apple Silicon) and Linux**.
 - Every change is saved immediately: the plan `.md`, a `.progress.json` sidecar, and an `Activity Log.md`
   with `[[links]]` back to each plan. Obsidian doesn't need to be running.
 - Finish a plan, add a session note (typed or spoken); abort with **Ctrl+C** (log it or discard).
+- **Your own mascot**: pick any PNG or JPG in ⚙ and it replaces the built-in character. The picture stays on your computer.
 - Skippable tutorial on first run (replay with the **?** button).
 - Voice-to-text with Whisper running offline in the app (English, French, Arabic, Spanish, German, Italian, Portuguese, or auto-detect).
   Audio is never uploaded or stored. A model (Fast 45 MB, Accurate 80 MB, Best 250 MB) downloads once on first use.
@@ -82,6 +83,8 @@ Settings (vault location, window position, sound, voice options, active plan) li
 (`%APPDATA%\Luffy-TypeWriter` on Windows, `~/Library/Application Support/Luffy-TypeWriter` on macOS). Your plans live only in your vault.
 
 ## Customising the mascot
+To change it for yourself, use ⚙ → **USE MY PICTURE** (no code needed). To change the built-in character:
+
 The character is drawn as layered SVG in a single function, `mascotSVG()` in `src/renderer/mascot.js`, and the
 app icon is generated from it (`npm run icon`). He is an original character called Ember. To use your own artwork, replace that
 function (keep the `data-mood` values `idle | cheer | wow | oops | wave`) and run `npm run icon`.

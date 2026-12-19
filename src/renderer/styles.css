@@ -234,14 +234,14 @@ input, textarea { user-select: text; cursor: text; }
 .bx { border: 0; background: transparent; color: inherit; font-size: 14px; padding: 2px 4px; }
 
 /* ---------- setup ---------- */
-#setup { position: absolute; inset: 0; z-index: 25; background-color: var(--body-b); padding: 78px 20px 16px; display: flex; flex-direction: column; background-image: radial-gradient(rgba(255,255,255,.08) 1.3px, transparent 1.6px), linear-gradient(168deg, var(--body-a), var(--body-b) 60%, var(--body-c)); background-size: 8px 8px, auto; }
+#setup { position: absolute; inset: 0; z-index: 25; background-color: var(--body-b); padding: 22px 20px 16px; display: flex; flex-direction: column; background-image: radial-gradient(rgba(255,255,255,.08) 1.3px, transparent 1.6px), linear-gradient(168deg, var(--body-a), var(--body-b) 60%, var(--body-c)); background-size: 8px 8px, auto; }
 #setup h2 { margin: 6px 0 2px; font: 400 29px/1 var(--display); color: var(--paper); text-shadow: 2px 3px 0 var(--line); letter-spacing: 1px; }
 #setup .sub { margin: 0 0 12px; font: 700 13px/1.3 var(--text); color: var(--paper); }
 #setup label { font: 800 11.5px/1 var(--text); letter-spacing: 1.2px; text-transform: uppercase; color: var(--straw); margin: 8px 0 4px; }
 #setup input { flex: none; min-width: 0; border: 3px solid var(--line); background: var(--paper); border-radius: 5px; padding: 8px 10px; font: 700 14px var(--text); outline: none; width: 100%; }
 #setup .row.tight input { flex: 1; width: auto; }
 #setup input:focus { box-shadow: 0 0 0 3px var(--straw); }
-#setup .row { margin-top: 14px; }
+#setup .row { margin-top: 14px; } #setup .row.tight { margin-top: 0; justify-content: flex-start; }
 .chips { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
 .chip { text-align: left; border: 2.5px solid var(--line); background: var(--paper-dk); border-radius: 5px; padding: 5px 8px; font: 700 12px/1.2 var(--text); word-break: break-all; }
 .chip:hover { background: var(--straw); }
@@ -462,3 +462,17 @@ kbd { font: 800 12px var(--text); background: #fffaf0; border: 2px solid var(--l
 #tour-dots i.on { background: var(--red); transform: scale(1.25); }
 #tour-actions { display: flex; align-items: center; gap: 8px; }
 #tour-actions .grow { flex: 1; }
+
+/* ---------- the user's own mascot picture: whole-figure motion per mood ---------- */
+.mascot.custom[data-frame] { clip-path: none; }
+.mascot.custom img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite; }
+.mascot.custom[data-frame="bust"] img { object-fit: cover; object-position: 50% 0; border-radius: 10px; } /* head and shoulders */
+.mascot.custom[data-mood="cheer"] img { animation: customCheer .5s ease-in-out infinite alternate; }
+.mascot.custom[data-mood="wave"] img { animation: customSway .6s ease-in-out infinite alternate; }
+.mascot.custom[data-mood="wow"] img { animation: customWow .5s cubic-bezier(.3,1.6,.5,1) both; }
+.mascot.custom[data-mood="oops"] img { animation: customOops .35s ease-in-out 2; }
+@keyframes customCheer { from { transform: none; } to { transform: translateY(-5%) scale(.98, 1.03); } }
+@keyframes customSway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes customWow { from { transform: scale(.88); } to { transform: none; } }
+@keyframes customOops { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .mascot.custom img { animation: none !important; } }

@@ -2,7 +2,7 @@
 /**
  * Electron main process: window, IPC, config. All file work is delegated to store.js / session.js.
  */
-const { app, BrowserWindow, ipcMain, dialog, screen, shell, session: electronSession, Menu, protocol, net, systemPreferences } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, screen, shell, session: electronSession, Menu, protocol, net, systemPreferences, nativeImage } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
@@ -33,13 +33,29 @@ const trusted = (e) => !!(e && e.senderFrame && e.senderFrame.url.startsWith(ORI
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.wasm': 'application/wasm', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
+/* A picture the user picked as mascot. It is a private copy in the app-data folder, never part of the app or the vault. */
+const USER_MASCOT_URL = '/user-mascot.png';
+const MAX_MASCOT_BYTES = 25 * 1024 * 1024;
+const MASCOT_HEIGHT = 1000; // plenty for the largest place it is drawn, even on high-density screens
+const userMascotFile = () => path.join(app.getPath('userData'), 'mascot.png');
+/** URL of the user's mascot (changes whenever the picture does, so it is never served stale), or '' for the built-in one. */
+function userMascotUrl() {
+  try { return `${USER_MASCOT_URL}?v=${Math.round(fs.statSync(userMascotFile()).mtimeMs)}`; } catch { return ''; }
+}
+
 /** Serve files from the renderer folder only (no path traversal). Cross-origin isolation headers enable multi-threaded WebAssembly for speech-to-text. */
 function serveRenderer(request) {
   const { pathname } = new URL(request.url);
   const rel = decodeURIComponent(pathname === '/' ? '/index.html' : pathname);
-  const file = path.resolve(RENDERER_DIR, '.' + rel);
-  const inside = path.relative(RENDERER_DIR, file);
-  if (!inside || inside.startsWith('..') || path.isAbsolute(inside)) return new Response('Not found', { status: 404 });
+  let file;
+  if (rel === USER_MASCOT_URL) { // the one file served from outside the renderer folder: the user's own mascot picture
+    file = userMascotFile();
+    if (!fs.existsSync(file)) return new Response('Not found', { status: 404 });
+  } else {
+    file = path.resolve(RENDERER_DIR, '.' + rel);
+    const inside = path.relative(RENDERER_DIR, file);
+    if (!inside || inside.startsWith('..') || path.isAbsolute(inside)) return new Response('Not found', { status: 404 });
+  }
   return net.fetch(pathToFileURL(file).href).then((r) => new Response(r.body, {
     status: r.status,
     headers: {
@@ -175,7 +191,7 @@ const isStr = (s, max = 4096) => typeof s === 'string' && s.length <= max;
 
 handle('app:init', async () => {
   const detected = detectVaults();
-  const base = { ok: true, sound: config.get('sound'), detected, folder: config.get('folder'), vaultPath: config.get('vaultPath'), notice: config.loadError, platform: process.platform, tutorialDone: config.get('tutorialDone'), voice: config.get('voice'), appName: APP_NAME };
+  const base = { ok: true, sound: config.get('sound'), detected, folder: config.get('folder'), vaultPath: config.get('vaultPath'), notice: config.loadError, platform: process.platform, tutorialDone: config.get('tutorialDone'), voice: config.get('voice'), mascot: userMascotUrl(), appName: APP_NAME };
   if (!config.get('vaultPath')) return { ...base, state: 'setup' };
   try {
     vault = buildVault();
@@ -288,6 +304,21 @@ handle('config:voice', ({ lang, model }) => {
   config.set({ voice: next });
   return { ok: true, voice: next };
 });
+
+handle('mascot:choose', async () => {
+  const r = await dialog.showOpenDialog(win, { title: 'Choose a mascot picture', properties: ['openFile'], filters: [{ name: 'Pictures', extensions: ['png', 'jpg', 'jpeg'] }] });
+  if (r.canceled || !r.filePaths[0]) return { ok: true, canceled: true, mascot: userMascotUrl() };
+  const src = r.filePaths[0];
+  if (fs.statSync(src).size > MAX_MASCOT_BYTES) return { ok: false, message: 'That picture is too big (25 MB at most).' };
+  let img = nativeImage.createFromBuffer(fs.readFileSync(src));
+  if (img.isEmpty()) return { ok: false, message: "I can't read that picture. Use a PNG or JPG." };
+  if (img.getSize().height > MASCOT_HEIGHT) img = img.resize({ height: MASCOT_HEIGHT, quality: 'best' });
+  const dest = userMascotFile();
+  const tmp = `${dest}.${process.pid}.tmp`;
+  try { fs.writeFileSync(tmp, img.toPNG()); fs.renameSync(tmp, dest); } catch (e) { fs.rmSync(tmp, { force: true }); throw e; }
+  return { ok: true, mascot: userMascotUrl() };
+});
+handle('mascot:reset', () => { fs.rmSync(userMascotFile(), { force: true }); return { ok: true, mascot: '' }; });
 
 // macOS asks the user for microphone access the first time; Windows/Linux just return true.
 handle('voice:access', async () => {

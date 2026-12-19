@@ -335,6 +335,40 @@ const PLAN = `# Today's Plan
     ok(await page.evaluate(() => document.querySelector('#tour').hidden), 'finishing closes it');
   }
 
+  section("The user's own mascot picture");
+  {
+    await app.close();
+    const ud4 = tmp('pip-ud-'); const v4 = tmp('pip-vault-'); const pics = tmp('pip-pics-');
+    const pic = path.join(pics, 'mine.png'); const bad = path.join(pics, 'bad.png');
+    fs.copyFileSync(path.join(__dirname, '..', 'build', 'icon.png'), pic); fs.writeFileSync(bad, 'not a picture');
+    const before = fs.readFileSync(pic);
+    const pick = (file) => app.evaluate(({ dialog }, f) => { dialog.showOpenDialog = async () => (f ? { canceled: false, filePaths: [f] } : { canceled: true, filePaths: [] }); }, file);
+    const drawn = () => page.evaluate(() => [...document.querySelectorAll('#mascot-mini img, #mascot-idle img, #mascot-cheer img')].filter((i) => i.complete && i.naturalWidth > 0).length);
+    ({ app, page } = await launch({ userData: ud4, vault: v4, extraConfig: { tutorialDone: true } })); watch(page);
+    await page.click('#btn-settings');
+    ok(await page.evaluate(() => document.querySelector('#mascot-reset').hidden), 'built-in mascot by default');
+    await pick(null); await page.click('#mascot-choose'); await page.waitForTimeout(200);
+    eq(await drawn(), 0, 'cancelling the picker changes nothing');
+    await pick(bad); await page.click('#mascot-choose'); await page.waitForSelector('#setup-error:not([hidden])');
+    ok(/can't read that picture/.test(await page.textContent('#setup-error')), 'unreadable picture is refused with a reason');
+    ok(!fs.existsSync(path.join(ud4, 'mascot.png')), 'nothing saved for a bad picture');
+    await pick(pic); await page.click('#mascot-choose'); await page.waitForSelector('#mascot-reset:not([hidden])');
+    await page.waitForFunction(() => [...document.querySelectorAll('#mascot-mini img, #mascot-idle img, #mascot-cheer img')].filter((i) => i.naturalWidth > 0).length === 3);
+    ok(true, 'picture shown in the header, start screen and celebration');
+    await shot(page, '34-own-mascot-settings');
+    ok(before.equals(fs.readFileSync(pic)), 'original picture untouched');
+    ok(!fs.existsSync(path.join(v4, 'mascot.png')), 'picture is not written to the vault');
+    await relaunchWith(ud4, v4);
+    await page.waitForFunction(() => document.querySelector('#mascot-idle img')?.naturalWidth > 0);
+    ok(true, 'picture remembered after restart');
+    await page.click('#btn-help');
+    ok(await page.locator('#tour-art img').count() === 1, 'tutorial uses it too');
+    await page.click('#tour-skip');
+    await page.click('#btn-settings'); await page.click('#mascot-reset');
+    await page.waitForSelector('#mascot-idle svg.mascot', { state: 'attached' });
+    ok(!fs.existsSync(path.join(ud4, 'mascot.png')) && fs.existsSync(pic), 'BUILT-IN restores the character and keeps the original file');
+  }
+
   if (process.platform === 'win32') {
     section('Voice input (synthesized voice as the microphone)');
     const wav = path.join(tmp('pip-wav-'), 'speech.wav');

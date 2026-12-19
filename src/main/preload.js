@@ -22,6 +22,8 @@ contextBridge.exposeInMainWorld('pip', {
   setSound: (on) => invoke('config:sound', { on }),
   setTutorialDone: (done) => invoke('config:tutorial', { done }),
   setVoice: (voice) => invoke('config:voice', voice),
+  chooseMascot: () => invoke('mascot:choose'),
+  resetMascot: () => invoke('mascot:reset'),
   micAccess: () => invoke('voice:access'),
   openFolder: () => invoke('vault:openFolder'),
   minimize: () => ipcRenderer.send('win:minimize'),

@@ -40,9 +40,20 @@
   };
 
   /* ================================================================ mascots */
-  const mini = $('#mascot-mini'); mini.innerHTML = mascotSVG('idle', 'bust');
-  $('#mascot-idle').innerHTML = mascotSVG('idle');
-  $('#mascot-cheer').innerHTML = mascotSVG('cheer');
+  const mini = $('#mascot-mini');
+  let userMascot = ''; // URL of the user's own picture, '' = built-in character
+  /** The built-in character, or the user's picture. Both carry data-mood, so CSS animates either one. */
+  const mascotHTML = (mood, frame = 'full') => (userMascot
+    ? `<div class="mascot custom" data-mood="${mood}" data-frame="${frame}" aria-hidden="true"><img src="${esc(userMascot)}" alt="" draggable="false"></div>`
+    : mascotSVG(mood, frame));
+  function setMascot(url) {
+    userMascot = url || '';
+    mini.innerHTML = mascotHTML('idle', 'bust');
+    $('#mascot-idle').innerHTML = mascotHTML('idle');
+    $('#mascot-cheer').innerHTML = mascotHTML('cheer');
+    $('#mascot-reset').hidden = !userMascot;
+  }
+  setMascot('');
   const miniSvg = () => $('.mascot', mini);
 
   const REACTIONS = ['Nice!', 'Boom!', 'One down!', 'Yatta!', 'Keep going!', 'Smooth!', 'Got it!', 'Woo!'];
@@ -515,6 +526,14 @@
   for (const sel of [SU.lang, SU.model]) {
     sel.onchange = async () => { const r = await pip.setVoice({ lang: SU.lang.value, model: SU.model.value }); if (r.ok) S.voice = r.voice; };
   }
+  const mascotAction = (fn) => async () => {
+    SU.err.hidden = true;
+    const r = await fn();
+    if (!r.ok) { SU.err.textContent = r.message; SU.err.hidden = false; Sfx.error(); return; }
+    if (!r.canceled) { setMascot(r.mascot); Sfx.pop(); }
+  };
+  $('#mascot-choose').onclick = mascotAction(() => pip.chooseMascot());
+  $('#mascot-reset').onclick = mascotAction(() => pip.resetMascot());
   $('#setup-save').onclick = saveSetup;
   for (const i of [SU.path, SU.folder]) i.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveSetup(); });
   async function saveSetup() {
@@ -679,7 +698,7 @@
   function startTour() { tourI = 0; D.tour.hidden = false; renderTour(); }
   function renderTour() {
     const steps = TOUR(); const st = steps[tourI];
-    $('#tour-art').innerHTML = mascotSVG(st.mood, 'bust');
+    $('#tour-art').innerHTML = mascotHTML(st.mood, 'bust');
     $('#tour-title').textContent = st.title;
     $('#tour-body').innerHTML = st.body;
     $('#tour-dots').innerHTML = steps.map((_, i) => `<i class="${i === tourI ? 'on' : ''}"></i>`).join('');
@@ -747,6 +766,7 @@
     S.sound = r.sound; Sfx.enabled = r.sound;
     S.platform = r.platform; S.voice = r.voice || S.voice; S.tourDone = !!r.tutorialDone;
     applyPlatform();
+    if (r.mascot) setMascot(r.mascot);
     Object.assign(cfg, { vaultPath: r.vaultPath, folder: r.folder, detected: r.detected, vaultLabel: r.vaultLabel || '' });
     D.bubble.textContent = PHRASES[phraseI];
     if (r.state === 'setup') { S.configured = false; S.phase = 'setup'; setPhase('setup'); openSetup({ canCancel: false }); }
